@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Browser Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .calculator h1 {
+      margin-top: 0;
+      font-size: 24px;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    .display {
+      width: 100%;
+      min-height: 64px;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      background: #f8fafc;
+      color: #111827;
+      font-size: 28px;
+      line-height: 1.2;
+      text-align: right;
+      word-break: break-all;
+      box-sizing: border-box;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 12px;
+    }
+
+    button {
+      padding: 18px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      background: #e5e7eb;
+      color: #111827;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button.digit {
+      background: #f8fafc;
+    }
+
+    button.operation {
+      background: #3b82f6;
+      color: white;
+    }
+
+    button.action {
+      background: #64748b;
+      color: white;
+    }
+
+    button.action[data-action="equals"] {
+      background: #10b981;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <section class="calculator">
+    <h1>Browser Calculator</h1>
+
+    <div class="display" id="display" aria-live="polite">0</div>
+
+    <div class="button-grid">
+      <button type="button" class="action" data-action="clear">C</button>
+      <button type="button" class="action" data-action="backspace">←</button>
+      <button type="button" class="operation" data-value="%">%</button>
+      <button type="button" class="operation" data-value="/">÷</button>
+
+      <button type="button" class="digit" data-value="7">7</button>
+      <button type="button" class="digit" data-value="8">8</button>
+      <button type="button" class="digit" data-value="9">9</button>
+      <button type="button" class="operation" data-value="*">×</button>
+
+      <button type="button" class="digit" data-value="4">4</button>
+      <button type="button" class="digit" data-value="5">5</button>
+      <button type="button" class="digit" data-value="6">6</button>
+      <button type="button" class="operation" data-value="-">−</button>
+
+      <button type="button" class="digit" data-value="1">1</button>
+      <button type="button" class="digit" data-value="2">2</button>
+      <button type="button" class="digit" data-value="3">3</button>
+      <button type="button" class="operation" data-value="+">+</button>
+
+      <button type="button" class="digit" data-value="0">0</button>
+      <button type="button" class="digit" data-value=".">.</button>
+      <button type="button" class="action" data-action="power">^</button>
+      <button type="button" class="action" data-action="equals">=</button>
+    </div>
+  </section>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button[data-value], button[data-action]');
+    let expression = '';
+
+    function updateDisplay(value) {
+      display.textContent = value || '0';
+    }
+
+    function sanitizeExpression(expr) {
+      return expr.replace(/[^0-9.+\-*/%^]/g, '');
+    }
+
+    function evaluateExpression(expr) {
+      const safeExpr = sanitizeExpression(expr).replace(/\^/g, '**');
+      try {
+        const result = Function(`"use strict"; return (${safeExpr})`)();
+        return Number.isFinite(result) ? result : 'Error';
+      } catch {
+        return 'Error';
+      }
+    }
+
+    function appendValue(value) {
+      const lastChar = expression.slice(-1);
+      const operators = ['+', '-', '*', '/', '%', '^'];
+
+      if (value === '.' && expression.slice(-1) === '.') {
+        return;
+      }
+
+      if (operators.includes(value) && operators.includes(lastChar)) {
+        expression = expression.slice(0, -1) + value;
+      } else {
+        expression += value;
+      }
+
+      updateDisplay(expression);
+    }
+
+    function clearExpression() {
+      expression = '';
+      updateDisplay(expression);
+    }
+
+    function backspace() {
+      expression = expression.slice(0, -1);
+      updateDisplay(expression);
+    }
+
+    function calculate() {
+      if (!expression) {
+        updateDisplay('0');
+        return;
+      }
+      const result = evaluateExpression(expression);
+      expression = result === 'Error' ? '' : String(result);
+      updateDisplay(result);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset.value;
+        const action = button.dataset.action;
+
+        if (action === 'clear') {
+          clearExpression();
+          return;
+        }
+
+        if (action === 'backspace') {
+          backspace();
+          return;
+        }
+
+        if (action === 'equals') {
+          calculate();
+          return;
+        }
+
+        if (action === 'power') {
+          appendValue('^');
+          return;
+        }
+
+        if (value) {
+          appendValue(value);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
