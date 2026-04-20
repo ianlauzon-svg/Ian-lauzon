@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ian Lauzon | Backend Developer</title>
+  <meta name="description" content="Backend developer specializing in scalable server-side solutions">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#1a1f2e',
+            foreground: '#f0f2f5',
+            card: '#232a3b',
+            'card-foreground': '#f0f2f5',
+            primary: '#3dd6c8',
+            'primary-foreground': '#1a1f2e',
+            secondary: '#2a3347',
+            'secondary-foreground': '#e0e4eb',
+            muted: '#2a3347',
+            'muted-foreground': '#8b92a5',
+            border: '#3a4359',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+  <main class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column - Profile Info -->
+        <div class="lg:col-span-1 space-y-6">
+          <!-- Profile Hero -->
+          <div class="text-center lg:text-left">
+            <div class="w-32 h-32 mx-auto lg:mx-0 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 border-2 border-primary/30 flex items-center justify-center mb-6">
+              <span class="text-4xl font-bold text-primary">IL</span>
+            </div>
+            <h1 class="text-3xl font-bold tracking-tight">Ian Lauzon</h1>
+            <p class="text-primary font-medium mt-1">Backend Developer</p>
+          </div>
+
+          <!-- Social Links -->
+          <div class="bg-card rounded-xl p-6 border border-border">
+            <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Connect</h3>
+            <a 
+              href="https://github.com/ianlauzon" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors group"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="font-medium">GitHub</span>
+              <svg class="w-4 h-4 ml-auto text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column - Content -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- About Section -->
+          <section class="bg-card rounded-xl p-6 border border-border">
+            <h2 class="text-xl font-semibold mb-4">About</h2>
+            <p class="text-muted-foreground leading-relaxed">
+              Passionate backend developer with a focus on building scalable, efficient, and maintainable server-side applications. I enjoy solving complex problems and architecting systems that can handle millions of requests.
+            </p>
+          </section>
+
+          <!-- Bio Section -->
+          <section class="bg-card rounded-xl p-6 border border-border">
+            <h2 class="text-xl font-semibold mb-4">Bio</h2>
+            <div class="space-y-4 text-muted-foreground leading-relaxed">
+              <p>
+                I specialize in designing and implementing robust APIs, microservices architectures, and database solutions. My experience spans across various industries, from fintech to e-commerce, where performance and reliability are critical.
+              </p>
+              <p>
+                When I&apos;m not coding, I enjoy exploring new technologies, contributing to open-source projects, and sharing knowledge with the developer community. I believe in writing clean, well-documented code that stands the test of time.
+              </p>
+            </div>
+          </section>
+
+          <!-- Skills Section -->
+          <section class="bg-card rounded-xl p-6 border border-border">
+            <h2 class="text-xl font-semibold mb-6">Skills</h2>
+            <div class="grid sm:grid-cols-2 gap-6">
+              <!-- Languages -->
+              <div>
+                <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Languages</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Python</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Node.js</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Go</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">TypeScript</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">SQL</span>
+                </div>
+              </div>
+
+              <!-- Databases -->
+              <div>
+                <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Databases</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">PostgreSQL</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">MongoDB</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Redis</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">MySQL</span>
+                </div>
+              </div>
+
+              <!-- Frameworks -->
+              <div>
+                <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Frameworks</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Express.js</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">FastAPI</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Django</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">NestJS</span>
+                </div>
+              </div>
+
+              <!-- DevOps -->
+              <div>
+                <h3 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">DevOps</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Docker</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">Kubernetes</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">AWS</span>
+                  <span class="px-3 py-1.5 bg-secondary rounded-lg text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-colors cursor-default">CI/CD</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-12 pt-8 border-t border-border text-center text-muted-foreground text-sm">
+        <p>&copy; 2026 Ian Lauzon. All rights reserved.</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
